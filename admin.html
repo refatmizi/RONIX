@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RONIX Admin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login {
+  width: 100%;
+  max-width: 380px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 22px;
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.logo {
+  color: #a855f7;
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #888;
+  margin-bottom: 28px;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #080808;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #9333ea;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#message {
+  margin-top: 18px;
+  color: #f87171;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+  <div class="logo">RONIX</div>
+  <p>Owner & Admin Panel</p>
+
+  <h2>Admin Login</h2>
+
+  <input type="email" placeholder="Admin Email">
+  <input type="password" placeholder="Password">
+
+  <button onclick="login()">LOGIN</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+function login() {
+  document.getElementById("message").innerText =
+  "Login system will be connected soon.";
+}
+</script>
+
+</body>
+</html>
