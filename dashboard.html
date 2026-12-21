@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RONIX Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  color: #a855f7;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.panel {
+  max-width: 500px;
+  margin: auto;
+  background: #151515;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #333;
+  background: #080808;
+  color: white;
+}
+
+button {
+  background: #9333ea;
+  border: none;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<h1>RONIX ADMIN</h1>
+
+<div class="panel">
+  <h2>Add New App</h2>
+
+  <input id="name" placeholder="App Name">
+
+  <select id="category">
+    <option>Games</option>
+    <option>Applications</option>
+    <option>Websites</option>
+    <option>Tools</option>
+  </select>
+
+  <textarea id="description" placeholder="Description"></textarea>
+
+  <input id="downloadUrl" placeholder="Download URL">
+<input id="imageUrl" placeholder="App Image URL">
+  <button id="addBtn">ADD APP</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig = {
+  apiKey:"AIzaSyBHwX1nrLvNdkiHUwgsKj9fL45XserrRDM",
+  authDomain: "ronix-b5d22.firebaseapp.com",
+  projectId: "ronix-b5d22",
+  storageBucket: "ronix-b5d22.firebasestorage.app",
+  messagingSenderId: "525710230711",
+  appId: "1:525710230711:web:e242820a8e0aa3794fb932"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.href = "admin.html";
+  }
+});
+
+document.getElementById("addBtn").addEventListener("click", async () => {
+  const Name = document.getElementById("name").value.trim();
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value.trim();
+  const downloadUrl = document.getElementById("downloadUrl").value.trim();
+const imageUrl = document.getElementById("imageUrl").value.trim();
+  if (!Name || !downloadUrl) {
+    alert("App Name and Download URL are required!");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "Apps"), {
+      Name,
+      category,
+      description,
+downloadUrl,
+imageUrl
+    });
+
+    alert("App Added Successfully!");
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
+</script>
+</body>
+</html>
